@@ -1,7 +1,6 @@
 # Summarize serious injury and mortality data
 # !! Note this script produces several in-console tables and CSVs that should be checked by eye.
-# Adapted from Jim Carretta's 02-25-2025 script
-# Input file renamed "HCMSI_Records_SWFSC_Main.xlsx" in Sep 2025
+# Adapted by K. Alexandra Curtis from Jim Carretta's 02-25-2025 script
 
 # Load required packages
   library(flextable)
