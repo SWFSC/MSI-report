@@ -2,41 +2,33 @@
 # !! Note this script produces several in-console tables and CSVs that should be checked by eye.
 # Adapted from Jim Carretta's 02-25-2025 script
 # Input file renamed "HCMSI_Records_SWFSC_Main.xlsx" in Sep 2025
-# IMPORTANT: Make sure records in Excel file are sorted by year first, then alphabetical by species
+# IMPORTANT: Make sure records in Excel file are sorted by year first, then alphabetical by species *****####???
 
 # Load required packages
-  library(ggplot2)
-	library(flextable)
+  library(flextable)
 	library(officer)
-	library(readxl)
 	library(dplyr)
 	library(magrittr)
-	
-# Set local paths
-	## set local working directory for working-file outputs (make this different from local GitHub repo)
-	setwd("C:/jeff/NOAA/MMPA_Implementation//MSIreport/_2020_2024")
-  ## set local path for reading in data files
-	path.dat <- "C:/jeff/github/MSI-data/data/"
-	
-# Import data
-	data = read_excel(paste0(path.dat, "HCMSI_Records_SWFSC_Main.xlsx"))
-	
-	## Set years to include in annual MSI report, subset data
-	min.year = 2020
-	max.year = 2024
-	inc.yrs = min.year:max.year
-	x <- data %>% filter(Year %in% inc.yrs)
+  
+  # Set local directory to write outputs to (make this different from local GitHub repo)
+  localpath <- ("C:/jeff/NOAA/MMPA_Implementation/MSIreport/_2020_2024/")
+  
+  ## Set years to include in annual MSI report
+  min.year = 2020
+  max.year = 2024
+  
+  # read in data, subset, write 5-year CSV
+  x <- read.csv(paste0("../data/", min.year, "_", max.year, "_5yr_MSI.csv"))
 	
 	## get species group lists
-	spgroups <- read.csv(paste0(path.dat, "lt_SpeciesGroups.csv"))
+	spgroups <- read.csv("lt_SpeciesGroups.csv")
 	pinn.spp <- spgroups %>% filter(SpeciesGroup=="pinniped") %>% select(Species) %>% unlist()
 	sm.cet.spp <- spgroups %>% filter(SpeciesGroup=="small cetacean") %>% select(Species) %>% unlist()
 	lg.whale.spp <- spgroups %>% filter(SpeciesGroup=="large whale") %>% select(Species) %>% unlist()
 	rm(spgroups)
 	
 	## get interaction type classifications (commercial or other)
-	#hcmsi.sources <- read.csv(paste0(path.dat, "lt_IntrxnTypes.csv"))
-	hcmsi.sources <- rbind(read.csv(paste0(path.dat, "lt_LOF.csv")), read.csv(paste0(path.dat, "lt_LOF_JVC_extras.csv")))
+	hcmsi.sources <- read.csv("lt_LOF.csv")
 	commercial <- hcmsi.sources %>% filter(SARTable=="commercial") %>% select(Interaction.Type) %>% unlist()
 	other <- hcmsi.sources %>% filter(SARTable=="other") %>% select(Interaction.Type) %>% unlist()
 	rm(hcmsi.sources)
@@ -161,20 +153,8 @@
 	PM <- x[x$Species=="SPERM WHALE",]
 	UW <- x[x$Species=="UNIDENTIFIED WHALE",]
 	
+#	write temporary data file
+	save.image(paste0(localpath,"SeriousInjuryReport.RData"))
 	
-# Write data outputs
-  ##	write temporary data file
-  save.image("SeriousInjuryReport.RData")
-  ## write 5-year csv output file with added codes for Github upload
-  ## (move manually to MSI-report/data directory after checking)
-  write.csv(x %>% select(-Lat.Dec, -Lon.Dec, -LatRange.Dec, -CRC.ID, -Other.Identifiers, -Notes), paste(min.year, "_", max.year, "_5yr_MSI.csv", sep=""), row.names=F, fileEncoding="UTF-8")
-  ## write all data through most-recently published report for Github upload 
-  ## (move manually to MSI-report/data directory after checking)
-  MSI.all.data <- data[data$Year<=max.year,]
-  write.csv(MSI.all.data %>% select(-Lat.Dec, -Lon.Dec, -LatRange.Dec, -CRC.ID, -Other.Identifiers, -Notes), paste("HCMSI_Records_SWFSC_", min(data$Year), "_",
-                                "LatestPublishedYear",
-                                ".csv", sep=""), row.names=F, fileEncoding="UTF-8")
-
-
 #* Then run AppendixTable.R *# (if including in MSI report)
 	
