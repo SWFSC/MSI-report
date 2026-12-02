@@ -8,7 +8,6 @@ MSI report steps
 
 (3) Update the following in SeriousInjuryExtract.r, run, and check tables written to console.
 * year range
-* local directory to write temporary output to
 * Citations for SARs, MSI reports, bycatch estimates to most recent (e.g., Young et al., Bradford et al., Carretta et al., Carretta 2023, Jannot et al 2021)
 
 (3b - optional) run chunks of SeriousInjuryExtract_misc.r for project-specific purposes (such as generating species-specific summaries of MSI x interaction-type)

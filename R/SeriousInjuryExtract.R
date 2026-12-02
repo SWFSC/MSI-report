@@ -2,16 +2,12 @@
 # !! Note this script produces several in-console tables and CSVs that should be checked by eye.
 # Adapted from Jim Carretta's 02-25-2025 script
 # Input file renamed "HCMSI_Records_SWFSC_Main.xlsx" in Sep 2025
-# IMPORTANT: Make sure records in Excel file are sorted by year first, then alphabetical by species *****####???
 
 # Load required packages
   library(flextable)
 	library(officer)
 	library(dplyr)
 	library(magrittr)
-  
-  # Set local directory to write outputs to (make this different from local GitHub repo)
-  localpath <- ("C:/jeff/NOAA/MMPA_Implementation/MSIreport/_2020_2024/")
   
   ## Set years to include in annual MSI report
   min.year = 2020
@@ -152,9 +148,4 @@
 	MN <- x[x$Species=="HUMPBACK WHALE",]
 	PM <- x[x$Species=="SPERM WHALE",]
 	UW <- x[x$Species=="UNIDENTIFIED WHALE",]
-	
-#	write temporary data file
-	save.image(paste0(localpath,"SeriousInjuryReport.RData"))
-	
-#* Then run AppendixTable.R *# (if including in MSI report)
 	
