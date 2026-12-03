@@ -1,28 +1,24 @@
-* change title: "U.S. West Coast Pacific"?
-* remove appendix 1? Karin F prefers to keep A1, but now a 508 nightmare
-  - ask IR directly if tables have to 508-compliant now as Steph F states? Jim was told by IR directly they do not, which Kit did not know.
-  - id drop: add note in data availability pointing to supp material, provide csv with pdf to IR? or just point to files in repo?
-  - or able to fix conversion issue to pdf for Appendix 1? (font?)
+* silence NA read warnings in read_excel for SeriousInjuryPackage
+* potentially no longer include Table 1 (or other tables?) - see reports from other regions
+* set up GitHub Action for emailing distribution list upon version release?
 * improve automation of formatting and 508 
   - css file available for TMs that can add in?
   - https://nmfs-opensci.github.io/ResourceBook/content/508_compliance.html
   - convert to Quarto?
   - does 'gt' package for tables help anything?
-* SeriousInjuryExtract as a function that takes a working directory, year range
 * can table-writing functionality be further packaged into functions so easier to adapt and read?
-* silence NA read warnings in read_excel for SeriousInjuryPackage
 * reorg the creation of many other products from this code
-* set up to access data directly from web? or makes sense for MSI-data to be cloned already so can populate with CSVs
-* set up GitHub Action for emailing distribution list upon version release?
-* set up as releases: SRG draft for review, final annual report
-* publish html to POSIT Connect for limited (SRG) review?
-* potentially no longer include Table 1 (or other tables?) - see reports from other regions
+* ?set up as releases: draft for review, final report
+* ?publish html to POSIT Connect for limited reviewer access
 * Hanna and Meghan suggest: consider a landing page for the MSI reports for our region
 
+Resources:
+* PSAW workshop on Quarto for SARs - slides:
+https://docs.google.com/presentation/d/13ntRff7AxlzAwqck7RE99-W205Z0F6CGwOMdMG5eMR0/edit?slide=id.g37cadd65bda_0_27#slide=id.g37cadd65bda_0_27
 
-* future main file format and location? 
+* future main MSI-data file format and location? 
   Considerations:
-   - ease of reading/editing -> Sheets or Excel
+   - ease of reading/editing -> Sheets or Excel (would CSV and excel template work?)
    - system that encourages keeping it updated among frequent users
    - Read access needed for collaborators across NOAA, some without GH accounts
    - Data validation is built into Excel file (and appears to import well to a Google Sheets file too)
@@ -34,8 +30,3 @@
     if working directly on GDrive by reverting to a previous version, as long as no edits made
    - GHE is gold standard backed up (i.e., backed up somewhere routinely through no action on our part), but not archival FWIW
    - Resolution and levels of sharing on Google Shared Drive not amenable to need to share single file for read access with NOAA collabs. Could request separate shared drive for that file, and add shortcut in CMAP shared drive? Or make it a CMAP shared drive file and then copy over to somewhere public when ready to share. 
-   - advantage of keeping internal is allows keeping spatial info and stripping only for public share version
-
-Resources:
-* PSAW workshop on Quarto for SARs - slides:
-https://docs.google.com/presentation/d/13ntRff7AxlzAwqck7RE99-W205Z0F6CGwOMdMG5eMR0/edit?slide=id.g37cadd65bda_0_27#slide=id.g37cadd65bda_0_27

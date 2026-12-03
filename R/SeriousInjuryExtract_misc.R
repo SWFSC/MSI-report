@@ -1,5 +1,6 @@
 # Contains code to produce additional tables, CSVs, figures, etc. from MSI data
-# !! Run SeriousInjuryExtract.R first
+
+source("SeriousInjuryExtract.R") 
 
 # Write Large Whale file for Serious Injury Working Group
 ## Include following species

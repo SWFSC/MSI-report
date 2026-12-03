@@ -1,8 +1,8 @@
 MSI report steps
 
 (1) First, ensure the following:
-* Data check script in MSI-data has been run and no problems remain.
-* Run all scripts from within the MSI-report/R directory, so that relative file paths work. 
+* GitHub/MSI-data/MSI_data_check.R has been run and no problems remain.
+* Run all scripts from within the GitHub/MSI-report/R directory on your local computer, so that relative file paths work. 
 
 (2) Update the year range in ImportData.r, run, and check CSVs produced in MSI-report/data.
 
@@ -14,7 +14,7 @@ MSI report steps
 
 (4) HCMSI_Report.Rmd
 * specify output_dir to which Word file is written
-* check years are correct
+* check years are correct (title and maybe local path)
 * knit
 * check word doc, including careful check of tables
 

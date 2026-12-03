@@ -63,7 +63,7 @@
 	observer.program = unique(c(systematic.1, systematic.2))
 	opportunistic.length <- nrow(x)-length(systematic.obs)
 
-# summarized initial condition NSI/SI records by interaction.type
+# summarized initial condition NSI/SI records by interaction.type   ###*** MIS-COMMENTED
 	mortality = which(x$Final.Injury.Assessment=="DEAD")
   alive = x[-mortality,]
   dead = x[mortality,]
