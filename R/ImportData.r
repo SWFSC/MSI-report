@@ -24,7 +24,7 @@ write.csv(data %>% filter(Year <= max.year) %>% select(-DateAdded, -(Lat.Dec:Not
           row.names=F, fileEncoding="UTF-8")
 ### for five years covered by report
 write.csv(data %>% filter(Year %in% min.year:max.year) %>% select(-DateAdded, -(Lat.Dec:Notes)), 
-          paste0("../data/", min.year, "_", max.year, "_5yr_MSI.csv"), 
+          paste0("../data/temp_", min.year, "_", max.year, "_5yr_MSI.csv"),                        ###########************ NOTE "temp_" in filename to avoid overwriting published data when testing code updates. Ideally do not run at all except ona  dev branch. 
           row.names=F, fileEncoding="UTF-8")
 
 rm(list=ls())

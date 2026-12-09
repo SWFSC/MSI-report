@@ -1,5 +1,5 @@
 ---
-title: "SOURCES OF HUMAN-RELATED INJURY AND MORTALITY FOR U.S. PACIFIC WEST COAST MARINE MAMMAL STOCK ASSESSMENTS, 2020–2024"
+title: "SOURCES OF HUMAN-RELATED INJURY AND MORTALITY FOR U.S. PACIFIC WEST COAST MARINE MAMMAL STOCK ASSESSMENTS, 2021–2025"
 date: "`r format(Sys.time(), '%d %B, %Y')`"
 output: word_document
 toc: no
@@ -7,7 +7,7 @@ knit: (function(inputFile, encoding) {
     rmarkdown::render(
       inputFile,
       encoding = encoding,
-      output_dir = "C:/jeff/NOAA/MMPA_Implementation/MSIreport/_2020_2024/"
+      output_dir = "C:/jeff/NOAA/MMPA_Implementation/MSIreport/_2021_2025/"
     )
   })
 ---
