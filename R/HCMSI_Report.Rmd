@@ -18,6 +18,16 @@ source("SeriousInjuryExtract.R")
 library(flextable)
 library(officer)
 library(dplyr)
+library(knitr)
+
+#thousands place comma automation
+knit_hooks$set(inline = function(x) {
+  if (is.numeric(x)) {
+    return(prettyNum(x, big.mark = ",", scientific = FALSE))
+  }
+  return(x)
+})
+
 ```
 
 ::: {custom-style="Author"}
