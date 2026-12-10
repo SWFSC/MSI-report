@@ -3,13 +3,6 @@ title: "SOURCES OF HUMAN-RELATED INJURY AND MORTALITY FOR U.S. PACIFIC WEST COAS
 date: "`r format(Sys.time(), '%d %B, %Y')`"
 output: word_document
 toc: no
-knit: (function(inputFile, encoding) {
-    rmarkdown::render(
-      inputFile,
-      encoding = encoding,
-      output_dir = "C:/Users/aniela.anuszczyk/Desktop/stock_assessment_edits"
-    )
-  })
 ---
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE, hide.results=TRUE}
