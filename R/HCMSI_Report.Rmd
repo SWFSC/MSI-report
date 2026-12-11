@@ -181,6 +181,7 @@ T2a <- table(pinn.records$Initial.Injury.Assessment, pinn.records$Final.Injury.A
 T2a <- data.frame(rbind(T2a))
 T2a <- tibble::rownames_to_column(T2a, var = "rowname")
 T2a <- flextable(T2a)
+T2a <- set_header_labels(T2a, rowname = "")
 T2a <- set_table_properties(T2a, layout = "autofit")
 T2a  
 # In Word, remove 'rownames' from 1st row, fix labels, resize tables if desired.
@@ -199,6 +200,7 @@ T2b <- data.frame(rbind(T2b))
 names(T2b) <- c("DEAD", "NSI", "SI", "SI (PRORATE)")
 T2b <- tibble::rownames_to_column(T2b, var = "rowname")
 T2b <- flextable(T2b)
+T2b <- set_header_labels(T2b, rowname = "")
 T2b <- set_table_properties(T2b, layout = "autofit")
 T2b
 ```
@@ -215,6 +217,7 @@ T2c <- table(small.cet.records$Initial.Injury.Assessment, small.cet.records$Fina
 T2c <- data.frame(rbind(T2c))
 T2c <- tibble::rownames_to_column(T2c, var = "rowname")
 T2c <- flextable(T2c)
+T2c <- set_header_labels(T2c, rowname = "")
 T2c <- set_table_properties(T2c, layout = "autofit")
 T2c
 ```
