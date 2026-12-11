@@ -1,5 +1,5 @@
 ---
-title: "SOURCES OF HUMAN-RELATED INJURY AND MORTALITY FOR U.S. PACIFIC WEST COAST MARINE MAMMAL STOCK ASSESSMENTS, 2021–2025"
+title: "SOURCES OF HUMAN-RELATED INJURY AND MORTALITY FOR U.S. PACIFIC WEST COAST MARINE MAMMAL STOCK ASSESSMENTS, 2020–2024"
 date: "`r format(Sys.time(), '%d %B, %Y')`"
 output: word_document
 toc: no
@@ -7,9 +7,6 @@ toc: no
 
 ```{r echo=FALSE, message=FALSE, warning=FALSE, hide.results=TRUE}
 source("SeriousInjuryExtract.R") 
-
-min.year <- as.character(min.year)
-max.year <- as.character(max.year)
 
 library(flextable)
 library(officer)
@@ -23,6 +20,9 @@ knit_hooks$set(inline = function(x) {
   }
   return(x)
 })
+
+min.year <- as.character(min.year)
+max.year <- as.character(max.year)
 
 ```
 
