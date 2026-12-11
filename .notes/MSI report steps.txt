@@ -2,9 +2,10 @@ MSI report steps
 
 (1) First, ensure the following:
 * GitHub/MSI-data/MSI_data_check.R has been run and no problems remain.
-* Run all scripts from within the GitHub/MSI-report/R directory on your local computer, so that relative file paths work. 
+* Your working directory is set to GitHub/MSI-report/R/ on your local computer, so that relative file paths work. 
 
-(2) Update the year range in ImportData.r, run, and check CSVs produced in MSI-report/data.
+(2) Update the year range in ImportData.r, run, and check CSVs produced in MSI-report/data. 
+CAUTION: this will overwrite the 5-year and 2007-current CSV files, so you should change the output names for these (e.g., add "temp_" prefix) in the script first if you are working with the same years as the most recent published report. Ideally avoid running this code at all except on a secondary branch, unless you have updated the year range beyond the most recent published report.
 
 (3) Update the following in SeriousInjuryExtract.r, run, and check tables written to console.
 * year range
@@ -13,10 +14,11 @@ MSI report steps
 (3b - optional) run chunks of SeriousInjuryExtract_misc.r for project-specific purposes (such as generating species-specific summaries of MSI x interaction-type)
 
 (4) HCMSI_Report.Rmd
-* specify output_dir to which Word file is written
-* check years are correct (title and maybe local path)
+* Check years are correct (title)
 * knit
-* check word doc, including careful check of tables
+* Word doc is written to working directory (i.e., MSI-report/R). It will only be stored locally, it is ignored by git based on .gitignore file.
+* Check word doc, including careful check of tables, to ensure everything makes sense.
+* Move word doc to your preferred local working directory.
 
 (5) Clean up
 * test data link(s) in Data Availability section of MSI report word doc
