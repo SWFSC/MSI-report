@@ -8,9 +8,6 @@ toc: no
 ```{r echo=FALSE, message=FALSE, warning=FALSE, hide.results=TRUE}
 source("SeriousInjuryExtract.R") 
 
-library(flextable)
-library(officer)
-library(dplyr)
 library(knitr)
 
 #thousands place comma automation
