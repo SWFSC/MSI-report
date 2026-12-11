@@ -29,9 +29,7 @@ CAUTION: this will overwrite the 5-year and 2007-current CSV files, so you shoul
   - delete date, format title page
   - check for rows with zero counts in all Tables and eliminate
   - check for "n=0" in text summaries and eliminate where appropriate.
-  - manually remove "rowname" from tables 2a-c
   - Table 3-5: fix format by right-clicking on arrow thingy and selecting autofit to contents
-  - add thousands-place commas where missing
   - any other formatting
   - ensure no blank pages
   - finally convert to PDF

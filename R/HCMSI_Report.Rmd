@@ -9,6 +9,7 @@ toc: no
 source("SeriousInjuryExtract.R") 
 
 library(knitr)
+library(tibble)
 
 #thousands place comma automation
 knit_hooks$set(inline = function(x) {
@@ -178,8 +179,9 @@ T1
 ```{r echo=FALSE, warning=FALSE, message=FALSE}
 T2a <- table(pinn.records$Initial.Injury.Assessment, pinn.records$Final.Injury.Assessment)
 T2a <- data.frame(rbind(T2a))
-T2a <- add_rownames(T2a)
+T2a <- tibble::rownames_to_column(T2a, var = "rowname")
 T2a <- flextable(T2a)
+T2a <- set_header_labels(T2a, rowname = "")
 T2a <- set_table_properties(T2a, layout = "autofit")
 T2a  
 # In Word, remove 'rownames' from 1st row, fix labels, resize tables if desired.
@@ -196,8 +198,9 @@ T2a
 T2b <- table(whale.records$Initial.Injury.Assessment, whale.records$Final.Injury.Assessment)
 T2b <- data.frame(rbind(T2b))
 names(T2b) <- c("DEAD", "NSI", "SI", "SI (PRORATE)")
-T2b <- add_rownames(T2b)
+T2b <- tibble::rownames_to_column(T2b, var = "rowname")
 T2b <- flextable(T2b)
+T2b <- set_header_labels(T2b, rowname = "")
 T2b <- set_table_properties(T2b, layout = "autofit")
 T2b
 ```
@@ -212,8 +215,9 @@ T2b
 ```{r echo=FALSE, warning=FALSE, message=FALSE}
 T2c <- table(small.cet.records$Initial.Injury.Assessment, small.cet.records$Final.Injury.Assessment)
 T2c <- data.frame(rbind(T2c))
-T2c <- add_rownames(T2c)
+T2c <- tibble::rownames_to_column(T2c, var = "rowname")
 T2c <- flextable(T2c)
+T2c <- set_header_labels(T2c, rowname = "")
 T2c <- set_table_properties(T2c, layout = "autofit")
 T2c
 ```
