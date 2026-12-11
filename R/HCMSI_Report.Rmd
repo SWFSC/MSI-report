@@ -8,9 +8,6 @@ toc: no
 ```{r echo=FALSE, message=FALSE, warning=FALSE, hide.results=TRUE}
 source("SeriousInjuryExtract.R") 
 
-min.year <- as.character(min.year)
-max.year <- as.character(max.year)
-
 library(flextable)
 library(officer)
 library(dplyr)
@@ -23,6 +20,9 @@ knit_hooks$set(inline = function(x) {
   }
   return(x)
 })
+
+min.year <- as.character(min.year)
+max.year <- as.character(max.year)
 
 ```
 
