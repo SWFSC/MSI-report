@@ -55,11 +55,11 @@
 	
 # How many records were associated with observer programs or monitored activities?
 	# the following may include electronic monitoring, observation of catch at processing facility 
-	systematic.1 = c(grep("OBSERVER PROGRAM|ELECTRONIC MONITOR|CATCH MONITOR", x$Comments))
+	systematic.1 = grep("OBSERVER PROGRAM|ELECTRONIC MONITOR|CATCH MONITOR", x$Comments)
 	# these fisheries may be missing 'OBSERVER PROGRAM' in Comments field of relevant records
-	systematic.2 = c(grep("CATCH SHARES BOTTOM TRAWL|OPEN ACCESS CA HALIBUT BOTTOM TRAWL", x$Interaction.Type))
-  systematic.3 = c(grep("RESEARCH", x$Interaction.Type))
-  systematic.4 = c(grep("AUTHORIZED", x$Interaction.Type))
+	systematic.2 = grep("CATCH SHARES BOTTOM TRAWL|OPEN ACCESS CA HALIBUT BOTTOM TRAWL", x$Interaction.Type)
+  systematic.3 = grep("SCIENTIFIC RESEARCH", x$Interaction.Type)
+  systematic.4 = grep("AUTHORIZED", x$Interaction.Type)
 	systematic.obs = unique(c(systematic.1, systematic.2, systematic.3, systematic.4))
 	observer.program = unique(c(systematic.1, systematic.2))
 	opportunistic.length <- nrow(x)-length(systematic.obs)
@@ -110,8 +110,7 @@
 	small.cet.causes = as.data.frame(table(small.cet.records$Interaction.Type))
 	small.cet.causes = small.cet.causes[order(small.cet.causes[,2], decreasing=T, na.last=F), ]
 	# different subset from list of 'systematic' observation created above
-	systematic.small.cet.records <- length(grep("SCIENTIFIC RESEARCH", small.cet.records$Interaction.Type, ignore.case=TRUE)) +
-	                                 length(grep("OBSERVER PROGRAM", small.cet.records$Comments, ignore.case=TRUE))
+	systematic.small.cet.records <- length(systematic.obs %>% filter(Species %in% sm.cet.spp))
 
 #  Rehab mentioned
      rehab = grep("REHAB", x$Comments)
