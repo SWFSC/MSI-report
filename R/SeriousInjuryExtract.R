@@ -54,9 +54,10 @@
 	  }
 	
 # How many records were associated with observer programs or monitored activities?
-	systematic.1 = c(grep("DETERRENT|OBSERVER PROGRAM|CODEND", x$Comments))
 	# the following may include electronic monitoring, observation of catch at processing facility 
-	systematic.2 = c(grep("HAWAII LONGLINE|CA SWORDFISH|CA HALIBUT|PROCESSOR|CATCH SHARES|CATCH MONITOR|OPEN ACCESS|LIMITED ENTRY|ROCKFISH EM|CATCHER PROCESSOR|MACKEREL TRAWL|FLATFISH TRAWL|AT-SEA HAKE", x$Interaction.Type))
+	systematic.1 = c(grep("OBSERVER PROGRAM|ELECTRONIC MONITOR|CATCH MONITOR", x$Comments))
+	# these fisheries may be missing 'OBSERVER PROGRAM' in Comments field of relevant records
+	systematic.2 = c(grep("CATCH SHARES BOTTOM TRAWL|OPEN ACCESS CA HALIBUT BOTTOM TRAWL", x$Interaction.Type))
   systematic.3 = c(grep("RESEARCH", x$Interaction.Type))
   systematic.4 = c(grep("AUTHORIZED", x$Interaction.Type))
 	systematic.obs = unique(c(systematic.1, systematic.2, systematic.3, systematic.4))
